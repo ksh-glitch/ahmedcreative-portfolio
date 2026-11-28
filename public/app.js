@@ -7,6 +7,7 @@ let category = 'All';
 let limit = 6;
 
 function updateLibrary() {
+  document.querySelector('#film-list').toggleAttribute('data-filtered', category !== 'All');
   const matching = cards.filter(card => category === 'All' || card.dataset.category === category);
   const visible = new Set(matching.slice(0, limit));
   for (const card of cards) card.hidden = !visible.has(card);
@@ -67,7 +68,24 @@ function openFilm(film) {
   showScreen();
 }
 
-function selectFeature(film) {
+async function selectFeature(film) {
+  const poster = document.querySelector('#hero-poster');
+  poster.dataset.selection = film.id;
+  if (poster.src !== film.poster) {
+    const next = new Image();
+    next.src = film.poster;
+    try {
+      await next.decode();
+    } catch {
+      return;
+    }
+    if (poster.dataset.selection !== film.id) return;
+    poster.src = next.src;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      poster.animate([{opacity: .72, transform: 'scale(1.015)'}, {opacity: 1, transform: 'scale(1)'}],
+        {duration: 260, easing: 'ease-out'});
+    }
+  }
   const button = document.querySelector('.hero-play');
   const isStudio = film.id === '741626597';
   button.toggleAttribute('data-studio', isStudio);
@@ -75,10 +93,9 @@ function selectFeature(film) {
   else button.dataset.film = film.id;
   button.href = isStudio ? studioIntro : 'https://vimeo.com/' + film.id;
   fullReel.hidden = !isStudio;
-  document.querySelector('#hero-action').textContent = isStudio ? 'Play studio intro' : 'Play film';
+  document.querySelector('#hero-action').textContent = isStudio ? 'Studio intro' : 'Play film';
   document.querySelector('#hero-time').textContent = isStudio ? '0:08' : film.duration;
   document.querySelector('#frame-title').textContent = film.title;
-  document.querySelector('#hero-poster').src = film.poster;
   for (const pick of picks) pick.setAttribute('aria-pressed', String(pick.dataset.feature === film.id));
 }
 

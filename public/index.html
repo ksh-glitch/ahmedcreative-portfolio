@@ -15,6 +15,8 @@
   <link rel="preconnect" href="https://i.vimeocdn.com">
   <link rel="preload" href="/fonts/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/archive.css">
+  <link rel="stylesheet" href="/details.css">
   <script src="/app.js" type="module"></script>
 </head>
 <body id="top">
@@ -32,17 +34,17 @@
         <p class="eyebrow hero-kicker"><span class="warm-line" aria-hidden="true"></span> Film &amp; photography</p>
         <h1 id="name">AHMED<br><em>EL ARABY<span>.</span></em></h1>
         <p class="intro">Egyptian filmmaker, director of photography and founder of 33mm in North East England.</p>
-        <div class="hero-actions"><a class="hero-play" href="https://33mm.co.uk/wp-content/uploads/2019/03/Website-Intros_2-small.mp4" data-studio><i class="play-triangle" aria-hidden="true"></i><span id="hero-action">Play studio intro</span><span id="hero-time">0:08</span></a>
-          <a id="full-reel" class="text-action" href="https://vimeo.com/741626597" data-film="741626597">Full showreel · 1:06</a></div>
+        <div class="hero-actions"><a class="hero-play" href="https://33mm.co.uk/wp-content/uploads/2019/03/Website-Intros_2-small.mp4" data-studio><i class="play-triangle" aria-hidden="true"></i><span id="hero-action">Studio intro</span><span id="hero-time">0:08</span></a>
+          <a id="full-reel" class="text-action" href="https://vimeo.com/741626597" data-film="741626597">Full showreel <span class="sr">, 1 minute 6 seconds</span></a></div>
       </div>
       <div class="frame-mark" aria-hidden="true"></div>
     </div>
     <div class="hero-rail">
-      <div class="frame-credit"><span class="frame-icon" aria-hidden="true"></span><div><span class="eyebrow">In frame</span><p id="frame-title">33mm Showreel</p></div></div>
+      <div class="frame-credit"><span class="frame-icon" aria-hidden="true"></span><div><span class="eyebrow">In frame</span><p id="frame-title" aria-live="polite">33mm Showreel</p></div></div>
       <div class="frame-picks" aria-label="Choose a featured film" hidden>
-        <button type="button" data-feature="741626597" aria-pressed="true" aria-label="Feature the 33mm showreel"><img alt="" src="https://i.vimeocdn.com/video/1855843661-c0de961a160fb5c39d09e72554e0fbbc83b822aeb48d8a05d68d0a908daeefcd-d_320"></button>
-        <button type="button" data-feature="1228513563" aria-pressed="false" aria-label="Feature the Kitepeople brand film"><img alt="" src="https://i.vimeocdn.com/video/2202970696-3c0e3a243e0efe5c7a9c023030dcd1d99d7ab23a8ca8f0cd9bc73486541cf117-d_320"></button>
-        <button type="button" data-feature="771888142" aria-pressed="false" aria-label="Feature Summer in Egypt"><img alt="" src="https://i.vimeocdn.com/video/1549115883-57f0513c34e69d048acbc2a300f6b3dcdbe06174907d88f3c7507b7d85847d20-d_320"></button>
+        <button type="button" data-feature="741626597" aria-pressed="true" aria-label="Feature the 33mm showreel"><img alt="" src="https://i.vimeocdn.com/video/1855843661-c0de961a160fb5c39d09e72554e0fbbc83b822aeb48d8a05d68d0a908daeefcd-d_320"><span class="pick-name">Showreel</span></button>
+        <button type="button" data-feature="1228513563" aria-pressed="false" aria-label="Feature the Kitepeople brand film"><img alt="" src="https://i.vimeocdn.com/video/2202970696-3c0e3a243e0efe5c7a9c023030dcd1d99d7ab23a8ca8f0cd9bc73486541cf117-d_320"><span class="pick-name">Kitepeople</span></button>
+        <button type="button" data-feature="771888142" aria-pressed="false" aria-label="Feature Summer in Egypt"><img alt="" src="https://i.vimeocdn.com/video/1549115883-57f0513c34e69d048acbc2a300f6b3dcdbe06174907d88f3c7507b7d85847d20-d_320"><span class="pick-name">Summer in Egypt</span></button>
       </div>
     </div>
   </section>
@@ -54,23 +56,24 @@
 <!-- FILMS:START -->
 <article class="film-card" data-category="Documentary" data-id="1228509774">
   <a href="https://vimeo.com/1228509774" data-film="1228509774">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/2202965973-4b6ab2a49c42d2b69122f04c450dd0696c9813591b676957b13aaf48931f69b7-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">1:05</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Documentary · Opening sequence</p>
       <h3>CNN Destination Egypt</h3>
+      <p class="lead-credit">Director of photography · Ahmed El Araby</p>
     </div>
   </a>
 </article>
 <article class="film-card" data-category="Commercial" data-id="1228513563">
   <a href="https://vimeo.com/1228513563" data-film="1228513563">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/2202970696-3c0e3a243e0efe5c7a9c023030dcd1d99d7ab23a8ca8f0cd9bc73486541cf117-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">1:08</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Commercial · Brand film</p>
@@ -80,10 +83,10 @@
 </article>
 <article class="film-card" data-category="Travel" data-id="965332203">
   <a href="https://vimeo.com/965332203" data-film="965332203">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/1881116530-0e45efd80e02f9d9b62323ce1b3d4ce4bf318ccc69dcf8f83fb841dc53ce6753-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">1:13</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Travel · Kemer, Türkiye</p>
@@ -93,10 +96,10 @@
 </article>
 <article class="film-card" data-category="Travel" data-id="928881322">
   <a href="https://vimeo.com/928881322" data-film="928881322">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/1824520166-de797f0f79075bbab0735fc9c04ad11d5d0b75ed249e35794cc63ae543aabcce-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">1:46</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Travel · Director’s cut</p>
@@ -106,10 +109,10 @@
 </article>
 <article class="film-card" data-category="Commercial" data-id="741626597">
   <a href="https://vimeo.com/741626597" data-film="741626597">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/1855843661-c0de961a160fb5c39d09e72554e0fbbc83b822aeb48d8a05d68d0a908daeefcd-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">1:06</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Commercial · Studio reel</p>
@@ -119,10 +122,10 @@
 </article>
 <article class="film-card" data-category="Travel" data-id="771888142">
   <a href="https://vimeo.com/771888142" data-film="771888142">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/1549115883-57f0513c34e69d048acbc2a300f6b3dcdbe06174907d88f3c7507b7d85847d20-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">1:40</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Travel · Ministry of Tourism</p>
@@ -132,10 +135,10 @@
 </article>
 <article class="film-card" data-category="Commercial" data-id="735218657">
   <a href="https://vimeo.com/735218657" data-film="735218657">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/1882505270-43a5f923ca28790ac91a05be84da218a1312f509905deba3a030255e30fb8607-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">0:34</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Commercial · Ali Bey Hotels</p>
@@ -145,10 +148,10 @@
 </article>
 <article class="film-card" data-category="Documentary" data-id="1228510366">
   <a href="https://vimeo.com/1228510366" data-film="1228510366">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/2202966629-5e90861a84817f6ed0c9cb16e06cdfda5dc12308e7c3621f946d5a717a8fc345-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">1:46</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Documentary · TUI UK</p>
@@ -158,10 +161,10 @@
 </article>
 <article class="film-card" data-category="Travel" data-id="1228510756">
   <a href="https://vimeo.com/1228510756" data-film="1228510756">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/2202967069-16c1d7e9adeeb6306f1144b3dba50afdcce92b72cc559d6de3229a5c48e4cb87-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">2:03</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Travel · Red Sea</p>
@@ -171,10 +174,10 @@
 </article>
 <article class="film-card" data-category="Travel" data-id="772399898">
   <a href="https://vimeo.com/772399898" data-film="772399898">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/1550091674-82703de16683b455c0ceb13760534fa39c9bf1ae79f7b72d0e1624792d36c8eb-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">0:31</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Travel · Hotel film</p>
@@ -184,10 +187,10 @@
 </article>
 <article class="film-card" data-category="Documentary" data-id="841644266">
   <a href="https://vimeo.com/841644266" data-film="841644266">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/1692410171-d94e55da05708357d955140a8a5d76de0bfcd2f2a517c30bb01095a6a91c0a3d-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">2:09</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Documentary · UCS Renewables</p>
@@ -197,10 +200,10 @@
 </article>
 <article class="film-card" data-category="Commercial" data-id="735178505">
   <a href="https://vimeo.com/735178505" data-film="735178505">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/1479406769-3eef9ce3cc25556b3ee274f08cabe6a2530f32bd4c6fb032385e47ccaab44f89-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">1:21</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Commercial · Event highlights</p>
@@ -210,10 +213,10 @@
 </article>
 <article class="film-card" data-category="Travel" data-id="735209264">
   <a href="https://vimeo.com/735209264" data-film="735209264">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="https://i.vimeocdn.com/video/1479449787-9448daf90c0b704867492b885685ba641a80f7efe117a8d87be8a59e1b1d7411-d_1280?region=us" alt="" loading="lazy" decoding="async">
       <span class="run">1:29</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">Travel · Accor Hotels</p>
@@ -226,20 +229,33 @@
     <div class="more-wrap" hidden><button type="button" id="more-films" aria-controls="film-list">Show more films</button></div>
   </section>
   <section id="rawtake" class="app-feature section-pad" aria-labelledby="rawtake-heading">
-    <div class="app-copy">
+    <div class="app-heading">
       <p class="eyebrow"><span class="small-rule"></span> Software from 33mm</p>
       <h2 id="rawtake-heading">Raw<em>Take</em></h2>
+    </div>
+    <div class="app-copy">
       <p>RawTake is the Mac app from Ahmed’s studio for the first pass through a camera card. Mark the takes you want, trim them without re-encoding, and send a timeline to DaVinci Resolve or Premiere Pro.</p>
       <a class="app-link" href="https://rawtake.app/">Explore RawTake</a>
     </div>
-    <img class="app-art" src="https://rawtake.app/og/rawtake-og.png" alt="RawTake’s clip browser showing a grid of camera footage on a Mac" width="1200" height="630" loading="lazy" decoding="async">
+    <div class="app-preview">
+      <img class="app-art" src="https://rawtake.app/og/rawtake-og.png" alt="RawTake’s clip browser showing a grid of camera footage on a Mac" width="1200" height="630" loading="lazy" decoding="async">
+    </div>
   </section>
   <section id="features" class="credits section-pad" aria-labelledby="features-heading">
-    <div class="credits-intro"><p class="eyebrow"><span class="small-rule"></span> Publications &amp; commissions</p><h2 id="features-heading">In <em>print.</em><br>On <em>screen.</em></h2><p>Ahmed’s aerial photographs of El Gouna have appeared in travel publications around the world. In North East England, he films the coast, the towns and inland landscapes like Low Force waterfall.</p><a class="photo-link" href="https://www.shutterstock.com/g/curvmedia">Explore his photography</a><a class="photo-link" href="https://www.instagram.com/p/CnumQHIhrh1/">Low Force on Instagram</a></div>
+    <div class="credits-intro">
+      <div class="credits-heading">
+        <p class="eyebrow"><span class="small-rule"></span> Publications &amp; commissions</p>
+        <h2 id="features-heading"><span>In <em>print.</em></span> <span>On <em>screen.</em></span></h2>
+      </div>
+      <div class="credits-summary">
+        <p>Travel publications around the world have featured Ahmed’s aerial photographs of El Gouna. In North East England, he films coastal towns and places like Low Force waterfall.</p>
+        <div class="photo-links"><a class="photo-link" href="https://www.shutterstock.com/g/curvmedia">Explore his photography</a><a class="photo-link" href="https://www.instagram.com/p/CnumQHIhrh1/">Low Force on Instagram</a></div>
+      </div>
+    </div>
     <div class="credits-list">
-      <a href="https://www.buzzfeed.com/adaenechi/visiting-egypt-el-gouna"><div><span class="eyebrow">Published photograph</span><h3>BuzzFeed</h3><p>El Gouna’s lagoons from above, via Getty Images.</p></div><span class="read">Read feature</span></a>
-      <a href="https://divemagazine.com/print-issues/day-boat-dreaming-in-the-charming-egyptian-resort-of-el-gouna"><div><span class="eyebrow">Published photograph</span><h3>DIVE Magazine</h3><p>Waterways and fairways in a Red Sea diving feature, via Shutterstock.</p></div><span class="read">Read feature</span></a>
-      <a href="https://abouttravel.ch/reisebranche/el-gouna-eine-stadt-aus-dem-nichts/"><div><span class="eyebrow">Published photograph</span><h3>TRAVEL INSIDE</h3><p>The opening aerial image in the Swiss publication’s El Gouna story, via Shutterstock.</p></div><span class="read">Read feature</span></a>
+      <a href="https://www.buzzfeed.com/adaenechi/visiting-egypt-el-gouna"><div><span class="eyebrow">Photo credit</span><h3>BuzzFeed</h3><p>El Gouna’s lagoons from above, via Getty Images.</p></div><span class="read">Read feature</span></a>
+      <a href="https://divemagazine.com/print-issues/day-boat-dreaming-in-the-charming-egyptian-resort-of-el-gouna"><div><span class="eyebrow">Photo credit</span><h3>DIVE Magazine</h3><p>Waterways and fairways in a Red Sea diving feature, via Shutterstock.</p></div><span class="read">Read feature</span></a>
+      <a href="https://abouttravel.ch/reisebranche/el-gouna-eine-stadt-aus-dem-nichts/"><div><span class="eyebrow">Photo credit</span><h3>TRAVEL INSIDE</h3><p>The opening aerial image in the Swiss publication’s El Gouna story, via Shutterstock.</p></div><span class="read">Read feature</span></a>
       <a href="https://northeastscreen.org/tall-ships-creators/"><div><span class="eyebrow">Film commission</span><h3>North East Screen</h3><p>One of the filmmakers commissioned for the 2023 Tall Ships Races in Hartlepool.</p></div><span class="read">View profile</span></a>
     </div>
   </section>

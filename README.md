@@ -22,7 +22,7 @@ Open the local address printed in the terminal. The project pins Wrangler to ver
 
 Edit `public/films.json` to add or change a gallery entry. Copy an existing entry to keep the field names consistent, then update the title, source and media references. Run `npm run build` to regenerate the gallery and check the entry in the local preview.
 
-The page is in `public/index.html`, styling in `public/style.css`, and interactions in `public/app.js`. The gallery builder is `scripts/build.mjs`. Keep verified credits with the work and use media cleared for website publication.
+The page is in `public/index.html`, the shared layout and cover styles are in `public/style.css`, and interactions are in `public/app.js`. The film grid uses `public/archive.css`. RawTake, publications, contact and the film player use `public/details.css`. The gallery builder is `scripts/build.mjs`. Keep verified credits with the work and use media cleared for website publication.
 
 ## Publish
 

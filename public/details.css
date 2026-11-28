@@ -1,0 +1,187 @@
+/* Give the real app browser the space that the promotional lockup would occupy. */
+.app-feature {
+  --app-gold: #ffb442;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  grid-template-areas: "heading preview" "description preview";
+  align-items: start;
+  gap: .9rem clamp(2rem, 6vw, 7rem);
+  background: #171816;
+  padding-block: clamp(3rem, 5vw, 5.5rem);
+}
+.app-heading { grid-area: heading; align-self: end; }
+.app-heading h2 { margin-top: .5rem; }
+.app-heading em { color: var(--app-gold); }
+.app-heading .small-rule { background: var(--app-gold); }
+.app-copy { grid-area: description; }
+.app-copy > p:not(.eyebrow) { max-width: 43ch; line-height: 1.55; }
+.app-link { color: var(--app-gold); border-color: #9a7540; min-height: 44px; }
+.app-link:hover { color: #20180a; background: var(--app-gold); border-color: var(--app-gold); }
+.app-preview {
+  grid-area: preview;
+  align-self: center;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.64;
+  background: #090a0b;
+  border: 1px solid #48483e;
+  border-radius: .45rem;
+}
+.app-preview .app-art {
+  position: absolute;
+  width: 178%;
+  height: auto;
+  max-width: none;
+  right: 0;
+  top: 50%;
+  transform: translateY(-54%);
+}
+
+/* A compact publications index with a clear reading order at each width. */
+.credits {
+  display: block;
+  background: var(--paper);
+  padding-block: clamp(3.25rem, 5.4vw, 6rem);
+}
+.credits-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 1rem clamp(2rem, 6vw, 7rem);
+  align-items: end;
+  margin-bottom: clamp(1.6rem, 3.4vw, 3.5rem);
+}
+.credits-heading h2 {
+  font-size: clamp(3.5rem, 6vw, 6.5rem);
+  line-height: .94;
+  margin-top: .6rem;
+}
+.credits-heading h2 span { display: inline-block; white-space: nowrap; }
+.credits-heading h2 em { margin: 0; }
+.credits-summary p { max-width: 48ch; line-height: 1.5; color: #404339; }
+.photo-links { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: .35rem; }
+.photo-links .photo-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  font-size: .875rem;
+}
+.credits-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(1.25rem, 2.3vw, 2.8rem);
+}
+.credits-list > a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0 0;
+  border-top: 2px solid #929489;
+  transition: border-color .2s;
+}
+.credits-list > a:last-child { border-bottom: 0; }
+.credits-list > a:is(:hover, :focus-visible) { border-color: var(--orange); }
+.credits-list h3 { font-size: clamp(1.8rem, 2.4vw, 2.6rem); }
+.credits-list .eyebrow, .credits-list .read { font-size: .75rem; }
+.credits-list p { line-height: 1.45; font-size: 1rem; }
+.credits-list .read { display: inline; }
+
+/* A single contact line doubles as a prominent tap target. */
+footer.section-pad {
+  padding-top: clamp(3.2rem, 5.4vw, 6rem);
+  padding-bottom: 1.05rem;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.4rem 2rem;
+  background: #20211e;
+}
+.contact-title h2 { font-size: clamp(3.6rem, 6.6vw, 7.2rem); }
+.contact-link { justify-self: end; padding-bottom: .15rem; }
+.contact-link > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-bottom: .12em;
+  border-bottom-color: var(--orange);
+  font-size: clamp(1.4rem, 2.7vw, 2.75rem);
+}
+.contact-link > a:hover { color: var(--orange); }
+.footbar { margin-top: clamp(.5rem, 2.5vw, 2.5rem); padding-top: .65rem; }
+.footbar .identity, .footbar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* The close button stays within reach while a small screen scrolls the credits. */
+#cinema {
+  width: min(60rem, calc(100vw - 2rem), max(36rem, calc(156dvh - 14rem)));
+  min-width: 0;
+  max-height: calc(100dvh - 1.5rem);
+  overscroll-behavior: contain;
+}
+.dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #181a17;
+  padding: .25rem 1rem;
+}
+.dialog-head > button, .dialog-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.dialog-details { padding: clamp(1rem, 2vw, 1.6rem); }
+.dialog-details p { max-width: 68ch; }
+.dialog-actions { gap: 0 1.4rem; margin-top: .5rem; }
+.dialog-actions #watch-source { display: inline-flex; }
+
+@media (max-width: 950px) {
+  .credits-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.55rem; }
+}
+@media (max-width: 700px) {
+  .app-feature {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "preview" "description";
+    gap: 1.15rem;
+  }
+  .app-preview { max-width: 38rem; aspect-ratio: 1.85; }
+  .app-copy > p:not(.eyebrow) { max-width: 48ch; }
+  .credits-intro { grid-template-columns: minmax(0, 1fr); gap: .9rem; margin-bottom: 1.15rem; }
+  .credits-summary p { max-width: 55ch; }
+  .credits-heading h2 { font-size: clamp(2.85rem, 9.4vw, 4.5rem); }
+  footer.section-pad { grid-template-columns: minmax(0, 1fr); }
+  .contact-link { justify-self: start; }
+}
+@media (max-width: 480px) {
+  .credits-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .credits-list > a { display: block; padding: .95rem 0; border-top-width: 1px; }
+  .credits-list > a:last-child { border-bottom: 1px solid #a9aba1; }
+  .credits-list > a > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: .7rem;
+  }
+  .credits-list h3 { grid-column: 1; grid-row: 1; }
+  .credits-list .eyebrow { grid-column: 2; grid-row: 1; white-space: nowrap; text-align: right; letter-spacing: .035em; }
+  .credits-list p { grid-column: 1 / -1; margin-top: .18rem; }
+  .credits-list .read { display: none; }
+  .credits-list h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+  .photo-links { column-gap: .9rem; }
+  .photo-links .photo-link { font-size: .84rem; }
+  .footbar { display: grid; gap: .15rem; }
+  .footbar nav { column-gap: 1.35rem; }
+  .footbar nav a { font-size: .875rem; }
+  #cinema { width: calc(100vw - 1rem); max-width: calc(100vw - 1rem); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #cinema { max-height: calc(100dvh - .75rem); }
+  .dialog-head { padding-block: 0; }
+  .screen { height: min(62dvh, 23rem); aspect-ratio: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credits-list > a { transition: none; }
+}

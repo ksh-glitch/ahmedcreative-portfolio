@@ -1,0 +1,172 @@
+.library {
+  padding-block: clamp(2.25rem, 3.3vw, 4rem) clamp(3rem, 5vw, 5.5rem);
+}
+
+.library .section-top {
+  align-items: end;
+  margin-bottom: clamp(1rem, 1.6vw, 1.75rem);
+}
+
+.library h2 {
+  margin-top: .35rem;
+  font-size: clamp(3.2rem, 5.35vw, 6rem);
+}
+
+.library .filters {
+  gap: .2rem;
+  padding: 0;
+  border-bottom: 1px solid #b7b8ad;
+}
+
+.library .filters button {
+  min-height: 44px;
+  padding: .55rem .75rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  color: #57594f;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.library .filters button:is(:hover, :focus-visible) { color: var(--ink); }
+.library .filters button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: #d64a22;
+}
+
+.films-grid {
+  --archive-gap: clamp(1rem, 1.65vw, 1.8rem);
+  column-gap: var(--archive-gap);
+  row-gap: clamp(1.5rem, 2.2vw, 2.5rem);
+}
+
+.film-card { min-width: 0; }
+.film-card .poster { aspect-ratio: 16 / 9; background: #141513; }
+.film-card .poster img { object-fit: contain; }
+.film-card .run {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  inset: .55rem .55rem auto auto;
+  padding: .24rem .46rem;
+  background: #121410ed;
+  color: white;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.film-card .run::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: .23rem solid transparent;
+  border-left: .36rem solid currentColor;
+}
+.film-card .card-line { padding: .6rem 0 0; }
+.film-card .kind {
+  font-size: .75rem;
+  letter-spacing: .055em;
+}
+.film-card h3 {
+  font-size: clamp(1.65rem, 2.25vw, 2.65rem);
+  line-height: 1.05;
+}
+.film-card a:is(:hover, :focus-visible) h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: .075em;
+  text-underline-offset: .12em;
+}
+.lead-credit {
+  margin-top: .4rem;
+  color: #4b4d44;
+  font-size: .94rem;
+}
+.films-grid:not([data-filtered]) > :first-child h3 {
+  font-size: clamp(2.15rem, 3.4vw, 4.2rem);
+}
+
+@media (min-width: 851px) {
+  .films-grid:not([data-filtered]) > :first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .films-grid:not([data-filtered]) > :first-child a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .films-grid:not([data-filtered]) > :first-child .poster {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .films-grid:not([data-filtered]) > :first-child img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 850px) {
+  .films-grid:not([data-filtered]) > :first-child { grid-column: 1 / -1; }
+  .films-grid:not([data-filtered]) > :first-child .poster { aspect-ratio: 2.15; }
+}
+
+@media (max-width: 850px) {
+  .library .filters {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: .7rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .library { padding-top: 1.7rem; }
+  .library .section-top { margin-bottom: 1rem; }
+  .library h2 { font-size: clamp(3.1rem, 11.8vw, 3.9rem); }
+  .library .filters {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    justify-content: space-between;
+    gap: 0;
+    width: 100%;
+    margin-top: .4rem;
+  }
+  .library .filters button { padding-inline: .28rem; }
+  .films-grid { grid-template-columns: minmax(0, 1fr); row-gap: .8rem; }
+  .film-card a {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.75rem, 3.2vw, 1.1rem);
+  }
+  .film-card {
+    border-bottom: 1px solid #cccfc2;
+    padding-bottom: .8rem;
+  }
+  .film-card .poster { aspect-ratio: 16 / 9; }
+  .film-card .run {
+    inset: auto auto .23rem .23rem;
+    padding: .14rem .32rem;
+  }
+  .film-card .card-line { padding: 0; }
+  .film-card h3 {
+    margin-top: .18rem;
+    font-size: clamp(1.4rem, 5.6vw, 1.8rem);
+  }
+  .films-grid:not([data-filtered]) > :first-child a { display: block; }
+  .films-grid:not([data-filtered]) > :first-child .poster { aspect-ratio: 16 / 9; }
+  .films-grid:not([data-filtered]) > :first-child .run { inset: .45rem .45rem auto auto; }
+  .films-grid:not([data-filtered]) > :first-child .card-line { padding: .65rem 0 .2rem; }
+  .lead-credit { font-size: .875rem; }
+  .library .more-wrap { margin-top: 1.3rem; }
+}
+
+@media (max-width: 360px) {
+  .library .filters button {
+    padding-inline: .14rem;
+    font-size: .8125rem;
+    white-space: nowrap;
+  }
+}

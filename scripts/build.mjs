@@ -11,7 +11,7 @@ function escapeHtml(value) {
   return value.replace(/[&<>"']/g, character => escapes[character]);
 }
 
-function renderCard(film) {
+function renderCard(film, index) {
   for (const field of ['id', 'title', 'category', 'context', 'description', 'credit', 'duration', 'poster']) {
     if (typeof film[field] !== 'string' || !film[field].trim()) {
       throw new Error(`Missing or empty film field: ${field}`);
@@ -31,14 +31,15 @@ function renderCard(film) {
   seenIds.add(film.id);
   return `<article class="film-card" data-category="${film.category}" data-id="${film.id}">
   <a href="https://vimeo.com/${film.id}" data-film="${film.id}">
+    <span class="sr">Play film</span>
     <div class="poster">
       <img src="${escapeHtml(film.poster)}" alt="" loading="lazy" decoding="async">
       <span class="run">${film.duration}</span>
-      <span class="card-play" aria-hidden="true">▶</span>
     </div>
     <div class="card-line">
       <p class="kind">${film.category} · ${escapeHtml(film.context)}</p>
-      <h3>${escapeHtml(film.title)}</h3>
+      <h3>${escapeHtml(film.title)}</h3>${index === 0 ? `
+      <p class="lead-credit">${escapeHtml(film.credit)}</p>` : ''}
     </div>
   </a>
 </article>`;
