@@ -2,6 +2,8 @@
 
 A portfolio landing page for [@ahmedcreative_](https://www.instagram.com/ahmedcreative_/), built with HTML, CSS and JavaScript and hosted on Cloudflare Workers Static Assets.
 
+**[Open the live portfolio](https://ahmedcreative-portfolio.sabkhaled.workers.dev)**
+
 See [the research and credit notes](RESEARCH.md) for the verified films and published photography.
 
 ## Run it locally

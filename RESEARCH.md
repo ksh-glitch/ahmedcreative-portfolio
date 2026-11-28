@@ -28,6 +28,8 @@ For a personal field study, Airial’s public listing pairs Ahmed’s exact hand
 
 Ahmed lists `www.ahmedelaraby.com` as his personal website and `www.33mm.co.uk` as his company website. Both the apex and the www version of the personal domain returned a TLS handshake error during this check. Registrar ownership and DNS access require separate confirmation. For enquiries, 33mm publishes **hello@33mm.co.uk** as its studio email. [Ahmed’s professional profile](https://uk.linkedin.com/in/aelaraby) · [33mm studio website](https://33mm.co.uk/)
 
+The eight-second silent studio intro streams from the original video used on the 33mm homepage. [Studio homepage](https://33mm.co.uk/) · [Studio intro](https://33mm.co.uk/wp-content/uploads/2019/03/Website-Intros_2-small.mp4)
+
 ## Film catalogue and original artwork
 
 These films appeared on the studio’s public Vimeo account on the date above. The film links, poster artwork and runtimes come from the corresponding Vimeo records. The film title sometimes contains a production year that differs from its upload year. Use the studio credit for these projects wherever Ahmed’s individual role has yet to be documented. The editorial photo credits above support linking to their publications. Vimeo’s publisher-supplied stills provide the film artwork. [Studio portfolio](https://33mm.co.uk/our-portfolio/) · [Studio Vimeo](https://vimeo.com/33mmuk) · [Catalogue, first page](https://vimeo.com/api/v2/33mmuk/videos.json?page=1) · [Catalogue, second page](https://vimeo.com/api/v2/33mmuk/videos.json?page=2)

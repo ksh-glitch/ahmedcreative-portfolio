@@ -16,6 +16,39 @@ function updateLibrary() {
   document.querySelector('#library-status').textContent = visible.size + ' of ' + matching.length + ' films shown.';
 }
 
+const studioIntro = 'https://33mm.co.uk/wp-content/uploads/2019/03/Website-Intros_2-small.mp4';
+const fullReel = document.querySelector('#full-reel');
+
+function showScreen() {
+  if (!cinema.open) cinema.showModal();
+  document.querySelector('#close-film').focus({preventScroll:true});
+}
+
+function openStudioIntro() {
+  const player = document.createElement('video');
+  player.controls = true;
+  player.autoplay = true;
+  player.playsInline = true;
+  player.src = studioIntro;
+  player.setAttribute('aria-label', '33mm studio intro, a silent montage');
+  document.querySelector('#screen').replaceChildren(player);
+  document.querySelector('#film-title').textContent = '33mm Studio Intro';
+  document.querySelector('#film-context').textContent = 'Studio preview / 0:08';
+  document.querySelector('#film-description').textContent = 'A silent montage from the opening of the 33mm studio website.';
+  document.querySelector('#film-credit').textContent = 'Production · 33mm';
+  const source = document.querySelector('#watch-source');
+  source.href = 'https://33mm.co.uk/';
+  source.textContent = 'Visit the studio';
+  document.querySelector('#studio-option').hidden = true;
+  showScreen();
+}
+
+document.addEventListener('click', event => {
+  if (!event.target.closest('a[data-studio]') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof cinema.showModal !== 'function') return;
+  event.preventDefault();
+  openStudioIntro();
+});
+
 function openFilm(film) {
   const player = document.createElement('iframe');
   player.src = 'https://player.vimeo.com/video/' + film.id + '?autoplay=1&dnt=1';
@@ -29,16 +62,21 @@ function openFilm(film) {
   document.querySelector('#film-description').textContent = film.description;
   document.querySelector('#film-credit').textContent = film.credit;
   document.querySelector('#watch-source').href = 'https://vimeo.com/' + film.id;
-  cinema.showModal();
-  document.querySelector('#close-film').focus({preventScroll:true});
+  document.querySelector('#watch-source').textContent = 'Watch on Vimeo';
+  document.querySelector('#studio-option').hidden = false;
+  showScreen();
 }
 
 function selectFeature(film) {
   const button = document.querySelector('.hero-play');
-  button.dataset.film = film.id;
-  button.href = 'https://vimeo.com/' + film.id;
-  document.querySelector('#hero-action').textContent = film.id === '741626597' ? 'Play showreel' : 'Play film';
-  document.querySelector('#hero-time').textContent = film.duration;
+  const isStudio = film.id === '741626597';
+  button.toggleAttribute('data-studio', isStudio);
+  if (isStudio) delete button.dataset.film;
+  else button.dataset.film = film.id;
+  button.href = isStudio ? studioIntro : 'https://vimeo.com/' + film.id;
+  fullReel.hidden = !isStudio;
+  document.querySelector('#hero-action').textContent = isStudio ? 'Play studio intro' : 'Play film';
+  document.querySelector('#hero-time').textContent = isStudio ? '0:08' : film.duration;
   document.querySelector('#frame-title').textContent = film.title;
   document.querySelector('#hero-poster').src = film.poster;
   for (const pick of picks) pick.setAttribute('aria-pressed', String(pick.dataset.feature === film.id));
