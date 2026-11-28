@@ -141,3 +141,36 @@ cinema.addEventListener('click', event => {
 });
 updateLibrary();
 enableScreeningRoom().catch(() => { /* The generated film links remain available. */ });
+
+const photography = document.querySelector('#photography');
+const photoSets = [...photography.querySelectorAll('[data-photo-set]')];
+const photoChoices = [...photography.querySelectorAll('[data-photo-choice]')];
+const photoFrames = photoSets.map(set => set.querySelector('iframe'));
+
+function choosePhotoSet(id) {
+  for (const set of photoSets) {
+    set.toggleAttribute('data-active', set.dataset.photoSet === id);
+  }
+  for (const choice of photoChoices) {
+    choice.setAttribute('aria-pressed', String(choice.dataset.photoChoice === id));
+  }
+}
+for (const choice of photoChoices) {
+  choice.addEventListener('click', () => choosePhotoSet(choice.dataset.photoChoice));
+}
+choosePhotoSet(photoSets[0].dataset.photoSet);
+photography.dataset.enhanced = '';
+photography.querySelector('.photo-choices').hidden = false;
+
+// Instagram reports the full height of each post, including its attribution and controls.
+window.addEventListener('message', event => {
+  if (event.origin !== 'https://www.instagram.com' || typeof event.data !== 'string') return;
+  const frame = photoFrames.find(item => item.contentWindow === event.source);
+  if (!frame) return;
+  let message;
+  try { message = JSON.parse(event.data); } catch { return; }
+  const height = message?.details?.height;
+  if (message?.type !== 'MEASURE' || !Number.isFinite(height) || height < 200 || height > 2200) return;
+  frame.height = Math.ceil(height);
+  frame.dataset.measured = '';
+});

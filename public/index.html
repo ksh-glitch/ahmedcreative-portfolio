@@ -17,13 +17,14 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/archive.css">
   <link rel="stylesheet" href="/details.css">
+  <link rel="stylesheet" href="/photography.css">
   <script src="/app.js" type="module"></script>
 </head>
 <body id="top">
 <a class="skip" href="#films">Skip to films</a>
 <header class="mast">
   <a class="identity" href="#top" aria-label="Ahmed El Araby, home"><span class="monogram" aria-hidden="true">ae<span>.</span></span><span class="identity-text">Ahmed El Araby</span></a>
-  <nav aria-label="Main navigation"><a href="#films">Films</a><a href="#rawtake">RawTake</a><a href="#features">Features</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main navigation"><a href="#films">Films</a><a href="#photography">Photos</a><a href="#rawtake">RawTake</a><a href="#features">Features</a><a href="#contact">Contact</a></nav>
   <a class="instagram" href="https://www.instagram.com/ahmedcreative_/" aria-label="Ahmed on Instagram"><i class="ig-icon" aria-hidden="true"></i><span>Instagram</span></a>
 </header>
 <main>
@@ -49,7 +50,7 @@
     </div>
   </section>
   <section id="films" class="library section-pad" aria-labelledby="work-heading">
-    <div class="section-top"><div><p class="eyebrow"><span class="small-rule"></span> Films from 33mm</p><h2 id="work-heading">Selected <em>work.</em></h2></div>
+    <div class="section-top"><div><p class="eyebrow"><span class="small-rule"></span> Films from 33mm</p><h2 id="work-heading">Selected <em>films.</em></h2></div>
     <div class="filters" aria-label="Filter films" role="group" hidden><button type="button" aria-pressed="true" data-filter="All">All films</button><button type="button" aria-pressed="false" data-filter="Documentary">Documentary</button><button type="button" aria-pressed="false" data-filter="Travel">Travel</button><button type="button" aria-pressed="false" data-filter="Commercial">Commercial</button></div></div>
     <p class="sr" id="library-status" role="status"></p>
     <div class="films-grid" id="film-list">
@@ -227,6 +228,48 @@
 <!-- FILMS:END -->
     </div>
     <div class="more-wrap" hidden><button type="button" id="more-films" aria-controls="film-list">Show more films</button></div>
+  </section>
+  <section id="photography" class="photography section-pad" aria-labelledby="photo-heading">
+    <div class="photo-tools">
+      <div class="photo-intro">
+        <div><p class="eyebrow"><span class="small-rule"></span> On location</p><h2 id="photo-heading">Still <em>photography.</em></h2></div>
+        <p>From the hills above Hong Kong harbour to the Sinai coast. Use the arrows on each photograph to browse Ahmed’s original set.</p>
+      </div>
+      <div class="photo-choices" role="group" aria-label="Choose a photo set" hidden>
+        <button type="button" data-photo-choice="hong-kong" aria-controls="album-hong-kong" aria-pressed="true">Hong Kong</button>
+        <button type="button" data-photo-choice="dahab" aria-controls="album-dahab" aria-pressed="false">Dahab</button>
+        <button type="button" data-photo-choice="egypt" aria-controls="album-egypt" aria-pressed="false">Egypt</button>
+      </div>
+    </div>
+    <div class="photo-grid">
+      <figure class="photo-set" id="album-hong-kong" data-photo-set="hong-kong">
+        <figcaption><h3>Hong Kong</h3><span class="photo-count">5 slides</span></figcaption>
+        <div class="photo-window"><iframe title="Ahmed’s Hong Kong photo carousel" loading="lazy" src="https://www.instagram.com/p/CyiYvw2xmDK/embed" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p>Towers crowd the waterfront below the hills.</p>
+        <a class="photo-original" href="https://www.instagram.com/p/CyiYvw2xmDK/">Original post by Ahmed El Araby</a>
+      </figure>
+      <figure class="photo-set" id="album-dahab" data-photo-set="dahab">
+        <figcaption><h3>Dahab</h3><span class="photo-count">8 slides</span></figcaption>
+        <div class="photo-window"><iframe title="Dahab photo carousel, published by Ahmed and Creative From Egypt" loading="lazy" src="https://www.instagram.com/p/C-KlI58NUpo/embed" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p>A figure on the rocks at Assala beneath a crescent moon.</p>
+        <a class="photo-original" href="https://www.instagram.com/p/C-KlI58NUpo/">Ahmed El Araby with Creative From Egypt</a>
+      </figure>
+      <figure class="photo-set" id="album-egypt" data-photo-set="egypt">
+        <figcaption><h3>Egypt</h3><span class="photo-count">10 slides</span></figcaption>
+        <div class="photo-window"><iframe title="Ahmed’s Egypt photo carousel" loading="lazy" src="https://www.instagram.com/p/CzzWq1krjvA/embed" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p>The sun meets the water behind a lone figure on a sandbar.</p>
+        <a class="photo-original" href="https://www.instagram.com/p/CzzWq1krjvA/">Original post by Ahmed El Araby</a>
+      </figure>
+    </div>
+    <details class="photo-print">
+      <summary>El Gouna from above <span>Published photograph</span></summary>
+      <div class="print-content">
+        <div><h3>El Gouna’s lagoons</h3><p>Ahmed’s aerial photograph opens TRAVEL INSIDE’s story on Egypt’s Red Sea coast.</p>
+          <p class="print-credit">Photography by Ahmed El Araby via Shutterstock.</p>
+          <a class="photo-original" href="https://abouttravel.ch/reisebranche/el-gouna-eine-stadt-aus-dem-nichts/">Read the original feature</a></div>
+        <iframe class="print-frame" title="TRAVEL INSIDE feature with Ahmed’s El Gouna aerial photograph" src="https://abouttravel.ch/reisebranche/el-gouna-eine-stadt-aus-dem-nichts/?embed=true" loading="lazy" sandbox="allow-scripts" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </details>
   </section>
   <section id="rawtake" class="app-feature section-pad" aria-labelledby="rawtake-heading">
     <div class="app-heading">

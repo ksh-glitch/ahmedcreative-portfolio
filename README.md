@@ -24,6 +24,10 @@ Edit `public/films.json` to add or change a gallery entry. Copy an existing entr
 
 The page is in `public/index.html`, the shared layout and cover styles are in `public/style.css`, and interactions are in `public/app.js`. The film grid uses `public/archive.css`. RawTake, publications, contact and the film player use `public/details.css`. The gallery builder is `scripts/build.mjs`. Keep verified credits with the work and use media cleared for website publication.
 
+## Update photography
+
+The `#photography` section in `public/index.html` contains the original Instagram carousels and a TRAVEL INSIDE article embed. The set buttons are matched to figures by their `data-photo-choice` and `data-photo-set` values. Keep the source link and coauthor credit with each set. Responsive layout lives in `public/photography.css`; `public/app.js` handles set selection and Instagram's frame-height messages.
+
 ## Publish
 
 On a new machine, run `npx wrangler login` and use `npx wrangler whoami` to check the destination account. Build and deploy from the repository root.

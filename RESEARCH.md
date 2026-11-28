@@ -12,6 +12,18 @@ Two pieces explain how he works. For the El Gouna destination film, Ahmed descri
 
 RawTake is the footage-review app from Ahmed’s studio, 33mm Ltd. Ahmed lists the product among his professional links. The app runs on Apple silicon Macs. Filmmakers can mark ranges on a camera card, make lossless trims and export timelines for DaVinci Resolve or Adobe Premiere Pro. Reframed clips are re-encoded. The portfolio uses the product’s official share artwork. [RawTake](https://rawtake.app/) · [33mm publisher credit](https://rawtake.app/legal/terms) · [Ahmed’s professional profile](https://uk.linkedin.com/in/aelaraby) · [Official product artwork](https://rawtake.app/og/rawtake-og.png)
 
+## On-page photography
+
+The photography section uses the original Instagram carousels. Each post below was checked on Ahmed’s profile, including its caption, opening image and coauthor line. Counts describe carousel slides. Instagram serves the images and controls and reports each frame’s rendered height.
+
+| Set | Opening photograph | Credit | Post |
+| --- | --- | --- | --- |
+| Hong Kong · 5 slides | High-rises and the harbour seen from the hills. | Ahmed El Araby | [Original carousel](https://www.instagram.com/p/CyiYvw2xmDK/) |
+| Dahab · 8 slides | A silhouette on the rocky slope at Assala beneath a crescent moon. | Shared by Ahmed El Araby and Creative From Egypt | [Original carousel](https://www.instagram.com/p/C-KlI58NUpo/) |
+| Egypt · 10 slides | A lone figure on a sandbar at sunset. | Ahmed El Araby | [Original carousel](https://www.instagram.com/p/CzzWq1krjvA/) |
+
+The separate El Gouna print view uses the publisher’s article embed. Its lead aerial photograph is credited to Ahmed El Araby via Shutterstock. It remains displayed inside the publication’s card. [TRAVEL INSIDE article](https://abouttravel.ch/reisebranche/el-gouna-eine-stadt-aus-dem-nichts/) · [Publisher embed](https://abouttravel.ch/reisebranche/el-gouna-eine-stadt-aus-dem-nichts/?embed=true)
+
 ## Individual credits and published photography
 
 | Work or publication | Verified credit | Source |
