@@ -270,6 +270,7 @@ h1 em span { color: var(--orange); }
   .frame-picks img { width: clamp(2.45rem,11vw,3.3rem); height: 2.35rem; }
 }
 @media (max-width: 370px) {
+  .hero-rail { min-height: 4.4rem; }
   .mast nav { gap: .1rem; }
   .hero-actions { gap: .25rem .6rem; }
   .hero-actions .text-action { font-size: .8rem; }
