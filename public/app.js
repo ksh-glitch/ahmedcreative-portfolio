@@ -18,9 +18,17 @@ function updateLibrary() {
 }
 
 const studioIntro = 'https://33mm.co.uk/wp-content/uploads/2019/03/Website-Intros_2-small.mp4';
-const fullReel = document.querySelector('#full-reel');
+const heroPlay = document.querySelector('.hero-play');
+const heroPicture = document.querySelector('.hero-picture');
+const frameTitle = document.querySelector('#frame-title');
+const rotationControl = document.querySelector('#cover-rotation');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let featuredFilms = [];
+let selectedFeature = 0;
+let rotationTimer = null;
 
 function showScreen() {
+  setCoverRotation(false);
   if (!cinema.open) cinema.showModal();
   document.querySelector('#close-film').focus({preventScroll:true});
 }
@@ -68,35 +76,39 @@ function openFilm(film) {
   showScreen();
 }
 
-async function selectFeature(film) {
-  const poster = document.querySelector('#hero-poster');
-  poster.dataset.selection = film.id;
-  if (poster.src !== film.poster) {
-    const next = new Image();
-    next.src = film.poster;
-    try {
-      await next.decode();
-    } catch {
-      return;
-    }
-    if (poster.dataset.selection !== film.id) return;
-    poster.src = next.src;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      poster.animate([{opacity: .72, transform: 'scale(1.015)'}, {opacity: 1, transform: 'scale(1)'}],
-        {duration: 260, easing: 'ease-out'});
-    }
+function selectFeature(index) {
+  if (index === selectedFeature) return;
+  selectedFeature = index;
+  const film = featuredFilms[index];
+  // Show this film's thumbnail while its full-size still loads. A late download
+  // for a previous selection only updates its detached image.
+  const preview = picks[index].querySelector('img').cloneNode();
+  const poster = new Image(1280, 720);
+  poster.id = 'hero-poster';
+  poster.alt = '';
+  poster.addEventListener('error', () => { poster.hidden = true; }, {once: true});
+  poster.src = film.poster;
+  heroPicture.replaceChildren(preview, poster);
+  heroPlay.dataset.film = film.id;
+  heroPlay.href = 'https://vimeo.com/' + film.id;
+  document.querySelector('#hero-time').textContent = film.duration;
+  frameTitle.textContent = film.title;
+  picks.forEach((pick, i) => pick.setAttribute('aria-pressed', String(i === index)));
+}
+
+function setCoverRotation(running) {
+  window.clearInterval(rotationTimer);
+  rotationTimer = null;
+  if (running) {
+    rotationTimer = window.setInterval(() => {
+      if (!document.hidden) selectFeature((selectedFeature + 1) % featuredFilms.length);
+    }, 6000);
   }
-  const button = document.querySelector('.hero-play');
-  const isStudio = film.id === '741626597';
-  button.toggleAttribute('data-studio', isStudio);
-  if (isStudio) delete button.dataset.film;
-  else button.dataset.film = film.id;
-  button.href = isStudio ? studioIntro : 'https://vimeo.com/' + film.id;
-  fullReel.hidden = !isStudio;
-  document.querySelector('#hero-action').textContent = isStudio ? 'Studio intro' : 'Play film';
-  document.querySelector('#hero-time').textContent = isStudio ? '0:08' : film.duration;
-  document.querySelector('#frame-title').textContent = film.title;
-  for (const pick of picks) pick.setAttribute('aria-pressed', String(pick.dataset.feature === film.id));
+  const label = running ? 'Pause cover rotation' : 'Resume cover rotation';
+  rotationControl.setAttribute('aria-label', label);
+  rotationControl.title = label;
+  rotationControl.toggleAttribute('data-paused', !running);
+  frameTitle.setAttribute('aria-live', running ? 'off' : 'polite');
 }
 
 async function enableScreeningRoom() {
@@ -111,10 +123,33 @@ async function enableScreeningRoom() {
     event.preventDefault();
     openFilm(film);
   });
-  for (const pick of picks) {
-    pick.addEventListener('click', () => selectFeature(catalog.get(pick.dataset.feature)));
+  featuredFilms = picks.map(pick => catalog.get(pick.dataset.feature));
+  if (featuredFilms.some(film => !film)) return;
+  for (const [index, pick] of picks.entries()) {
+    pick.addEventListener('click', () => {
+      setCoverRotation(false);
+      selectFeature(index);
+    });
   }
+  // Freeze on press or keyboard focus, before a six-second tick can change
+  // the film between deciding to play it and activating the link.
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('pointerdown', event => {
+    if (event.target.closest('.hero-actions a, [data-feature]')) setCoverRotation(false);
+  });
+  hero.addEventListener('focusin', event => {
+    if (event.target.matches('.hero-actions a:focus-visible, [data-feature]:focus-visible')) setCoverRotation(false);
+  });
+  rotationControl.addEventListener('click', () => setCoverRotation(rotationTimer === null));
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) setCoverRotation(false);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && rotationTimer !== null) setCoverRotation(true);
+  });
   document.querySelector('.frame-picks').hidden = false;
+  rotationControl.hidden = false;
+  setCoverRotation(!reducedMotion.matches && !cinema.open);
 }
 
 for (const filter of filters) {
