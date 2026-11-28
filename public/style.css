@@ -124,3 +124,40 @@ html:has(dialog[open]){overflow:hidden}
 .dialog-actions{display:flex;align-items:center;gap:.75rem 1.6rem;flex-wrap:wrap;margin-top:.8rem}
 .dialog-actions #watch-source{margin:0}
 @media(max-width:620px){.hero-actions{margin-top:1rem}.text-action{font-size:.84rem}}
+
+
+.app-feature {
+  display: grid;
+  grid-template-columns: minmax(16rem, .85fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  background: #141513;
+  color: var(--light);
+}
+.app-copy h2 { margin: .7rem 0 1.1rem; }
+.app-copy h2 em { color: #ffb442; }
+.app-copy > p:not(.eyebrow) { max-width: 37ch; color: #e0e0d7; }
+.app-link {
+  display: inline-block;
+  margin-top: 1.3rem;
+  padding: .65rem 1rem;
+  border: 1px solid #878a7c;
+  border-radius: 2px;
+  font-weight: 650;
+}
+.app-link:hover { background: var(--paper); color: var(--ink); }
+.app-art { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .app-feature { grid-template-columns: 1fr; gap: 1.6rem; }
+  .app-copy > p:not(.eyebrow) { max-width: 48ch; }
+}
+@media (min-width: 621px) and (max-width: 760px) {
+  .mast .identity-text { display: none; }
+}
+@media (max-width: 620px) {
+  .mast nav { position: static; transform: none; gap: clamp(.4rem, 2vw, .8rem); }
+}
+@media (max-width: 370px) {
+  .mast { padding-inline: 1rem; }
+  .mast nav a { font-size: .8rem; }
+}

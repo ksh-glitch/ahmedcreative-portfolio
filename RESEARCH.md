@@ -8,6 +8,10 @@ Ahmed El Araby is an Egyptian filmmaker, director of photography and photographe
 
 Two pieces explain how he works. For the El Gouna destination film, Ahmed describes shaping footage from different shoots and agencies into a day in town, for visitors watching in hotel rooms, receptions and bars. For his Hartlepool short, he says about 90% of the footage came from ordinary days spent living there. These accounts connect the resort campaigns and documentary work through his interest in a place beyond its familiar views. [Ahmed’s account of both films](https://uk.linkedin.com/in/aelaraby) · [El Gouna director’s cut](https://vimeo.com/928881322)
 
+## RawTake
+
+RawTake is the footage-review app from Ahmed’s studio, 33mm Ltd. Ahmed lists the product among his professional links. The app runs on Apple silicon Macs. Filmmakers can mark ranges on a camera card, make lossless trims and export timelines for DaVinci Resolve or Adobe Premiere Pro. Reframed clips are re-encoded. The portfolio uses the product’s official share artwork. [RawTake](https://rawtake.app/) · [33mm publisher credit](https://rawtake.app/legal/terms) · [Ahmed’s professional profile](https://uk.linkedin.com/in/aelaraby) · [Official product artwork](https://rawtake.app/og/rawtake-og.png)
+
 ## Individual credits and published photography
 
 | Work or publication | Verified credit | Source |
